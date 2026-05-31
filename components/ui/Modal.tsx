@@ -1,0 +1,124 @@
+interface ModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  title: string;
+  children: React.ReactNode;
+}
+
+export default function Modal({
+  isOpen,
+  onClose,
+  title,
+  children,
+}: ModalProps) {
+
+  if (!isOpen) return null;
+
+  return (
+
+    <div
+      className="
+      fixed
+      inset-0
+      z-50
+
+      flex
+      items-center
+      justify-center
+
+      bg-black/70
+      backdrop-blur-sm
+    "
+    >
+
+      {/* MODAL PANEL */}
+      <div
+        className="
+        relative
+
+        w-[90vw]
+        max-w-[1200px]
+
+        h-[85vh]
+
+        overflow-y-auto
+
+        rounded-2xl
+
+        bg-[#f5f5f0]
+
+        border-2
+        border-black/10
+
+        shadow-2xl
+      "
+      >
+
+        {/* HEADER */}
+        <div
+          className="
+          sticky
+          top-0
+          z-10
+
+          flex
+          items-center
+          justify-between
+
+          px-10
+          py-6
+
+          border-b
+          border-black/10
+
+          bg-[#f5f5f0]
+        "
+        >
+
+          <h2
+            className="
+            text-3xl
+            font-bold
+            tracking-wide
+            text-black
+          "
+          >
+            {title}
+          </h2>
+
+          <button
+            onClick={onClose}
+            className="
+            px-4
+            py-2
+
+            rounded-lg
+
+            border
+            border-black/20
+
+            text-black
+
+            hover:bg-black
+            hover:text-white
+
+            transition-all
+          "
+          >
+            Close
+          </button>
+
+        </div>
+
+        {/* CONTENT */}
+        <div className="p-10 text-black">
+
+          {children}
+
+        </div>
+
+      </div>
+
+    </div>
+  );
+}

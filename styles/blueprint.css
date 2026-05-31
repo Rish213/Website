@@ -1,0 +1,76 @@
+.blueprint-bg {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+
+  background-color: var(--blueprint-bg);
+
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px),
+
+    linear-gradient(var(--grid-micro) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-micro) 1px, transparent 1px);
+
+  background-size:
+    160px 160px,
+    160px 160px,
+
+    40px 40px,
+    40px 40px,
+
+    10px 10px,
+    10px 10px;
+
+  overflow: hidden;
+}
+
+/* Outer technical frame */
+.blueprint-bg::before {
+  content: "";
+
+  position: absolute;
+
+  top: 40px;
+  left: 40px;
+  right: 40px;
+  bottom: 40px;
+
+  border: 2px solid rgba(255, 255, 255, 0.75);
+
+  pointer-events: none;
+}
+
+/* Inner technical frame */
+.blueprint-bg::after {
+  content: "";
+
+  position: absolute;
+
+  top: 58px;
+  left: 58px;
+  right: 58px;
+  bottom: 58px;
+
+  border: 2px solid rgba(255, 255, 255, 0.45);
+
+  pointer-events: none;
+}
+
+/* Subtle depth/vignette */
+.blueprint-vignette {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at center,
+      transparent 55%,
+      rgba(0, 0, 0, 0.22)
+    );
+
+  pointer-events: none;
+}

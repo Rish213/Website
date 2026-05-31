@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+:root {
+  --blueprint-bg: #001E85;
+
+  --grid-major: rgba(255, 255, 255, 0.18);
+  --grid-minor: rgba(255, 255, 255, 0.08);
+  --grid-micro: rgba(255, 255, 255, 0.04);
+
+  --text-primary: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--blueprint-bg);
+  color: var(--text-primary);
+}
+
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+  scroll-padding-top: max(6.5rem, 13vh);
+}
