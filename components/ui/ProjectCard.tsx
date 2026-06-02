@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 import ProjectModal from "./ProjectModal";
 
 interface ProjectCardProps {
   project: any;
 }
+
+const cardInsetStyle = { padding: "var(--card-inset)" } as const;
 
 export default function ProjectCard({
   project,
@@ -17,75 +20,65 @@ export default function ProjectCard({
   return (
     <>
 
-      {/* CARD */}
       <div
         onClick={() => setIsOpen(true)}
-
         className="
-        cursor-pointer
-
-        rounded-3xl
-
-        border
-        border-white/20
-
-        bg-white/[0.05]
-
-        backdrop-blur-md
-
-        overflow-hidden
-
-        min-h-[320px]
-
-        hover:bg-white/[0.08]
-
-        transition-all
-        duration-300
-      "
+          cursor-pointer
+          rounded-box
+          border border-white/20
+          bg-white/[0.05]
+          backdrop-blur-md
+          hover:bg-white/[0.095]
+          hover:-translate-y-[2px]
+          transition-all duration-200
+        "
       >
 
-        {/* IMAGE PLACEHOLDER */}
-        <div
-          className="
-          h-[220px]
+        <div className="flex flex-col gap-5" style={cardInsetStyle}>
 
-          bg-white/10
-
-          border-b
-          border-white/10
-        "
-        />
-
-        {/* CONTENT */}
-        <div className="p-6">
-
-          <h3 className="text-3xl font-bold">
-            {project.title}
-          </h3>
-
-          <p className="mt-3 text-white/70 leading-relaxed">
-            {project.shortDescription}
-          </p>
-
-          <p
+          <div
             className="
-            mt-5
-
-            text-cyan-300
-
-            uppercase
-            tracking-wide
-            text-sm
-          "
+              h-[200px] w-full shrink-0
+              rounded-box
+              bg-white/10
+              border border-white/10
+              overflow-hidden
+              relative
+            "
+            aria-hidden="true"
           >
-            [{project.status}]
-          </p>
+            {project.thumbnailSrc ? (
+              <Image
+                src={project.thumbnailSrc}
+                alt={`${project.title} thumbnail`}
+                fill
+                className="object-cover"
+                sizes="(min-width: 1280px) 430px, (min-width: 768px) 45vw, 90vw"
+                priority={false}
+              />
+            ) : null}
+          </div>
+
+          <div className="flex flex-col">
+
+            <h3 className="text-3xl font-bold">
+              {project.title}
+            </h3>
+
+            <p className="mt-3 text-white/70 leading-relaxed">
+              {project.cardSummary ?? project.shortDescription}
+            </p>
+
+            <p className="mt-5 font-mono text-cyan-300 uppercase tracking-widest text-sm">
+              [{project.status}]
+            </p>
+
+          </div>
 
         </div>
 
       </div>
 
-      {/* MODAL */}
       {isOpen && (
 
         <ProjectModal

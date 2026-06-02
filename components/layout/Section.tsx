@@ -18,7 +18,7 @@ export default function Section({
 
       <div className="mb-14">
 
-        <h2 className="text-4xl md:text-5xl font-bold tracking-wide">
+        <h2 className="text-4xl md:text-5xl font-bold uppercase tracking-wider">
           {title}
         </h2>
 

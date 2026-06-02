@@ -3,7 +3,9 @@ interface ContactProps {
 }
 
 const boxClassName =
-  "w-full min-h-[2lh] flex flex-col justify-center rounded-2xl border border-white/20 bg-white/[0.04] backdrop-blur-sm p-8 md:p-10";
+  "w-full min-h-[2lh] flex flex-col justify-center rounded-box border border-white/20 bg-white/[0.04] backdrop-blur-sm";
+
+const boxInsetStyle = { padding: "var(--contact-inset)" } as const;
 
 const labelClassName =
   "font-bold text-white uppercase tracking-widest text-base md:text-lg";
@@ -18,33 +20,39 @@ export default function Contact({ className = "" }: ContactProps) {
     <div className={`flex flex-col gap-6 md:gap-8 w-full max-w-[50vw] ${className}`}>
 
       <div className={boxClassName}>
-        <p className="text-lg leading-relaxed">
-          <span className={labelClassName}>Email</span>
-          <span className="text-white/50">: </span>
-          <span className={valueClassName}>[placeholder]</span>
-        </p>
+        <div style={boxInsetStyle}>
+          <p className="text-lg leading-relaxed">
+            <span className={labelClassName}>Email</span>
+            <span className="text-white/50">: </span>
+            <span className={valueClassName}>rp.rishipawar213@gmail.com</span>
+          </p>
+        </div>
       </div>
 
       <div className={boxClassName}>
-        <p className="text-lg leading-relaxed">
-          <span className={labelClassName}>Phone</span>
-          <span className="text-white/50">: </span>
-          <span className={valueClassName}>[placeholder]</span>
-        </p>
+        <div style={boxInsetStyle}>
+          <p className="text-lg leading-relaxed">
+            <span className={labelClassName}>Phone</span>
+            <span className="text-white/50">: </span>
+            <span className={valueClassName}>+91 9923283082</span>
+          </p>
+        </div>
       </div>
 
       <div className={boxClassName}>
-        <p className={labelClassName}>Socials</p>
-        <div className="mt-2 flex flex-col gap-2">
-          <a href="#" className={linkClassName}>
-            LinkedIn
-          </a>
-          <a href="#" className={linkClassName}>
-            X
-          </a>
-          <a href="#" className={linkClassName}>
-            GitHub
-          </a>
+        <div style={boxInsetStyle}>
+          <p className={labelClassName}>Socials</p>
+          <div className="mt-2 flex flex-col gap-2">
+            <a href="https://www.linkedin.com/in/rishi-pawar" className={linkClassName}>
+              LinkedIn
+            </a>
+            <a href="https://x.com/Rish213_" className={linkClassName}>
+              Twitter
+            </a>
+            <a href="https://github.com/Rish213" className={linkClassName}>
+              GitHub
+            </a>
+          </div>
         </div>
       </div>
 

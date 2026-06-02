@@ -31,7 +31,7 @@ export default function BlueprintCard({
         w-full
         min-h-[320px]
 
-        rounded-2xl
+        rounded-box
         border
         border-white/30
 
@@ -144,15 +144,15 @@ export default function BlueprintCard({
 
             <div className="flex flex-wrap gap-3">
 
-              <div className="px-4 py-2 border border-black/20 rounded-lg">
+              <div className="px-4 py-2 border border-black/20 rounded-box">
                 STM32
               </div>
 
-              <div className="px-4 py-2 border border-black/20 rounded-lg">
+              <div className="px-4 py-2 border border-black/20 rounded-box">
                 KiCad
               </div>
 
-              <div className="px-4 py-2 border border-black/20 rounded-lg">
+              <div className="px-4 py-2 border border-black/20 rounded-box">
                 ROS2
               </div>
 
@@ -171,7 +171,7 @@ export default function BlueprintCard({
               className="
               h-[400px]
 
-              rounded-2xl
+              rounded-box
 
               border
               border-black/10

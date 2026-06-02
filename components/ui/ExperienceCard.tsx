@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 import ExperienceModal from "./ExperienceModal";
 
 interface ExperienceCardProps {
   experience: any;
 }
+
+const cardInsetStyle = { padding: "var(--card-inset)" } as const;
 
 export default function ExperienceCard({
   experience,
@@ -17,82 +20,72 @@ export default function ExperienceCard({
   return (
     <>
 
-      {/* CARD */}
       <div
         onClick={() => setIsOpen(true)}
-
         className="
-        cursor-pointer
-
-        rounded-3xl
-
-        border border-white/30
-
-        bg-white/[0.05]
-
-        backdrop-blur-md
-
-        p-6
-
-        flex
-        flex-col
-        gap-5
-
-        min-h-[240px]
-
-        hover:bg-white/[0.08]
-
-        transition-all
-        duration-300
-      "
+          cursor-pointer
+          rounded-box
+          border border-white/30
+          bg-white/[0.05]
+          backdrop-blur-md
+          hover:bg-white/[0.095]
+          hover:-translate-y-[2px]
+          transition-all duration-200
+        "
       >
 
-        {/* TOP */}
-        <div className="flex items-center gap-5">
+        <div className="flex flex-col gap-4" style={cardInsetStyle}>
 
-          {/* LOGO */}
-          <div
-            className="
-            w-20
-            h-20
+          <div className="flex items-start gap-8">
 
-            rounded-2xl
+            <div
+              className={`
+                shrink-0 w-20 h-20
+                rounded-box
+                border border-white/30
+                overflow-hidden
+                relative
+                ${experience.logoBgWhite ? "bg-white" : "bg-white/20"}
+              `}
+            >
+              {experience.logoSrc ? (
+                <Image
+                  src={experience.logoSrc}
+                  alt={`${experience.company} logo`}
+                  fill
+                  className={`object-contain ${experience.logoBgWhite ? "p-1.5" : "p-2"}`}
+                  sizes="80px"
+                  priority={false}
+                />
+              ) : null}
+            </div>
 
-            bg-white/20
+            <div className="min-w-0 pt-1">
 
-            border
-            border-white/30
-          "
-          />
+              <h3 className="text-3xl font-bold leading-tight">
+                {experience.company}
+              </h3>
 
-          {/* INFO */}
-          <div>
+              <p className="text-white/75 mt-2">
+                {experience.role}
+              </p>
 
-            <h3 className="text-3xl font-bold leading-tight">
-              {experience.company}
-            </h3>
-
-            <p className="text-white/75 mt-2">
-              {experience.role}
-            </p>
+            </div>
 
           </div>
 
+          <p className="text-cyan-300 font-mono text-sm tracking-wide">
+            {experience.duration}
+          </p>
+
+          <p className="text-white/70 leading-relaxed">
+            {experience.cardSummary}
+          </p>
+
         </div>
-
-        {/* DURATION */}
-        <p className="text-cyan-300 font-mono text-sm tracking-wide">
-          {experience.duration}
-        </p>
-
-        {/* DESCRIPTION */}
-        <p className="text-white/70 leading-relaxed">
-          {experience.description}
-        </p>
 
       </div>
 
-      {/* MODAL */}
       {isOpen && (
 
         <ExperienceModal

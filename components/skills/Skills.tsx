@@ -6,7 +6,7 @@ export default function Skills() {
       id="skills"
       className="w-full max-w-[1400px] mx-auto mt-40"
     >
-      <h2 className="text-5xl font-bold mb-12">
+      <h2 className="text-5xl font-bold mb-12 uppercase tracking-wider">
         Skills
       </h2>
 
@@ -16,7 +16,7 @@ export default function Skills() {
 
           <div key={group.category}>
 
-            <h3 className="text-xl font-semibold mb-4 text-white/80 tracking-wide">
+            <h3 className="text-xl font-semibold mb-4 text-white/80 uppercase tracking-wider">
               {group.category}
             </h3>
 
@@ -26,7 +26,8 @@ export default function Skills() {
 
                 <div
                   key={skill}
-                  className="px-5 py-2 rounded-xl border border-white/20 bg-white/5 backdrop-blur-sm text-sm tracking-wide"
+                  className="rounded-box border border-white/20 bg-white/5 backdrop-blur-sm text-base tracking-wide"
+                  style={{ padding: "var(--skill-chip-padding)" }}
                 >
                   {skill}
                 </div>

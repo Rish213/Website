@@ -1,9 +1,19 @@
+import NavDimensionLink from "./NavDimensionLink";
+
+const navItems = [
+  { label: "Experience", href: "#experience", dimension: "01" },
+  { label: "Projects", href: "#projects", dimension: "02" },
+  { label: "Skills", href: "#skills", dimension: "03" },
+  { label: "Contact", href: "#contact", dimension: "04" },
+] as const;
+
 export default function Navbar() {
   return (
 
     <header
       className="
         fixed top-0 left-0 w-full z-40
+        overflow-visible
         border-b border-white/10
         bg-[#00206A]/75
         backdrop-blur-xl
@@ -13,6 +23,7 @@ export default function Navbar() {
 
       <div
         className="
+          overflow-visible
           w-full max-w-[1500px]
           px-6 md:px-10 xl:px-16
           py-4 md:py-5
@@ -40,6 +51,7 @@ export default function Navbar() {
 
         <nav
           className="
+            overflow-visible
             flex flex-wrap items-center justify-center
             gap-5 md:gap-10
             text-xs md:text-sm
@@ -48,20 +60,14 @@ export default function Navbar() {
           "
         >
 
-          {[
-            "Experience",
-            "Projects",
-            "Skills",
-            "Contact",
-          ].map((item) => (
+          {navItems.map((item) => (
 
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="text-white/60 hover:text-white transition-colors duration-200"
-            >
-              {item}
-            </a>
+            <NavDimensionLink
+              key={item.label}
+              href={item.href}
+              label={item.label}
+              dimension={item.dimension}
+            />
 
           ))}
 

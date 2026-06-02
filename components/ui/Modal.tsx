@@ -43,7 +43,7 @@ export default function Modal({
 
         overflow-y-auto
 
-        rounded-2xl
+        rounded-box
 
         bg-[#f5f5f0]
 
@@ -92,7 +92,7 @@ export default function Modal({
             px-4
             py-2
 
-            rounded-lg
+            rounded-box
 
             border
             border-black/20

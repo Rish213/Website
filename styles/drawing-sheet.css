@@ -11,6 +11,7 @@
   color: #0a0a0a;
   border: 2px solid #0a0a0a;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  font-family: var(--font-sans);
 }
 
 .drawing-sheet::before {
@@ -35,6 +36,7 @@
 .drawing-title-block {
   flex-shrink: 0;
   border-bottom: 2px solid #0a0a0a;
+  font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -96,18 +98,73 @@
   color: #0a0a0a;
 }
 
+.drawing-sheet-body p,
+.drawing-sheet-body h3,
+.drawing-sheet-body li,
+.drawing-sheet-body span {
+  color: #0a0a0a;
+}
+
+.drawing-sheet-placeholder {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+.sheet-chip {
+  display: inline-block;
+  border-radius: var(--radius-box);
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  background: rgba(0, 0, 0, 0.03);
+  padding: var(--skill-chip-padding);
+  color: #0a0a0a;
+  font-size: 0.875rem;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.sheet-media-frame {
+  border-radius: var(--radius-box);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.035);
+  overflow: hidden;
+}
+
+.sheet-media-inner {
+  width: 100%;
+  height: 260px;
+  max-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.sheet-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sheet-media-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.03);
+}
+
 /* Close — sits outside sheet, above top-right */
 .drawing-sheet-close {
   flex-shrink: 0;
   align-self: flex-end;
   margin-bottom: 0.5rem;
   padding: 0.4rem 0.85rem;
+  font-family: var(--font-mono);
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #dc2626;
   border: 1px solid #dc2626;
+  border-radius: var(--radius-box);
   background: #fafaf8;
   cursor: pointer;
   transition:

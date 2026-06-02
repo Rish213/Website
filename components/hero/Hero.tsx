@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Hero() {
   return (
     <section className="w-full">
@@ -13,19 +15,18 @@ export default function Hero() {
           </h1>
 
           <p className="mt-8 text-lg md:text-xl max-w-xl leading-relaxed text-white/75">
-            Focused on autonomous systems, embedded electronics,
-            and robotics prototyping.
+            Building autonomous UAV systems, embedded tools, and robotics platforms through rapid prototyping and systems integration.
           </p>
 
-          <div className="flex flex-wrap gap-8 mt-10">
+          <div className="flex flex-wrap gap-6 mt-[4vh]">
 
-            <button className="px-8 py-4 border border-white rounded-xl text-white font-semibold hover:bg-white hover:text-[#00206A] transition-all duration-300">
+            <button className="min-w-[11rem] px-12 py-5 border border-white rounded-box text-lg text-white font-semibold hover:bg-white hover:text-[#00206A] transition-all duration-300">
               Resume
             </button>
 
             <a
               href="#contact"
-              className="px-8 py-4 bg-red-600 rounded-xl text-white font-semibold hover:bg-red-500 transition-all duration-300"
+              className="min-w-[11rem] px-12 py-5 bg-red-600 rounded-box text-lg text-white font-semibold hover:bg-red-500 transition-all duration-300 text-center"
             >
               Contact
             </a>
@@ -41,16 +42,23 @@ export default function Hero() {
             <div className="relative">
 
               <div className="w-[240px] h-[240px] rounded-full border-2 border-white/80 flex items-center justify-center">
-
-                <div className="w-[220px] h-[220px] rounded-full border border-white/40 bg-white/10" />
-
+                <div className="w-[220px] h-[220px] rounded-full border border-white/40 bg-white/10 overflow-hidden relative">
+                  <Image
+                    src="/images/profile/Headshot.jpeg"
+                    alt="Headshot"
+                    fill
+                    sizes="220px"
+                    className="object-cover object-center grayscale scale-110"
+                    priority
+                  />
+                </div>
               </div>
 
             </div>
 
-            <div className="mt-8 px-10 py-4 border border-white/60 rounded-xl backdrop-blur-sm">
+            <div className="mt-8 min-w-[16rem] px-14 py-5 border border-white/60 rounded-box backdrop-blur-sm text-center">
 
-              <p className="text-2xl font-bold tracking-wide">
+              <p className="text-2xl md:text-3xl font-bold tracking-wide">
                 Rishi Pawar
               </p>
 

@@ -3,10 +3,11 @@ export const skillCategories = [
     category: "Hardware",
     skills: [
       "XFLR5",
-      "KiCad",
       "Fusion 360",
       "ANSYS Structural",
-      "Basic PCB Design",
+      "Soldering",
+      "KiCad",
+      "Beginner PCB Design",
       "OpenVSP",
     ],
   },

@@ -1,19 +1,25 @@
 import DrawingSheetModal from "./DrawingSheetModal";
+import {
+  CheckList,
+  sectionHeading,
+  SheetMediaGallery,
+} from "./sheet-modal-parts";
 
 interface Experience {
   company: string;
   role: string;
   duration: string;
-  description: string;
+  modalOverview: string;
+  responsibilities: string[];
+  tools: string[];
+  learning: string[];
+  media: string[];
 }
 
 interface ExperienceModalProps {
   experience: Experience;
   onClose: () => void;
 }
-
-const sectionHeading =
-  "text-sm font-bold uppercase tracking-widest border-b border-black/20 pb-2 mb-4";
 
 export default function ExperienceModal({
   experience,
@@ -39,16 +45,38 @@ export default function ExperienceModal({
     >
       <section className="mb-10">
         <h3 className={sectionHeading}>Overview</h3>
-        <p className="text-sm leading-relaxed text-black/80">
-          {experience.description}
+        <p className="text-sm leading-relaxed text-black">
+          {experience.modalOverview}
         </p>
       </section>
 
-      <section>
+      <section className="mb-10">
         <h3 className={sectionHeading}>Responsibilities</h3>
-        <div className="min-h-[120px] border border-black/20 bg-black/[0.04] p-4 text-sm text-black/50">
-          Add responsibilities placeholder.
-        </div>
+        <CheckList
+          items={experience.responsibilities}
+          placeholder="Add responsibilities placeholder."
+        />
+      </section>
+
+      <section className="mb-10">
+        <h3 className={sectionHeading}>Media</h3>
+        <SheetMediaGallery media={experience.media} />
+      </section>
+
+      <section className="mb-10">
+        <h3 className={sectionHeading}>Technologies & Tools</h3>
+        <CheckList
+          items={experience.tools}
+          placeholder="Add tools placeholder."
+        />
+      </section>
+
+      <section>
+        <h3 className={sectionHeading}>Learning & Growth</h3>
+        <CheckList
+          items={experience.learning}
+          placeholder="Add learning placeholder."
+        />
       </section>
     </DrawingSheetModal>
   );

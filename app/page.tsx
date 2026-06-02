@@ -68,7 +68,7 @@ export default function Home() {
 
                     <div key={group.category}>
 
-                      <h3 className="text-xl font-semibold mb-4 text-white/80 tracking-wide">
+                      <h3 className="text-xl font-semibold mb-4 text-white/80 uppercase tracking-wider">
                         {group.category}
                       </h3>
 
@@ -79,13 +79,14 @@ export default function Home() {
                           <div
                             key={skill}
                             className="
-                              px-6 py-4
-                              rounded-xl
+                              rounded-box
                               border border-white/20
                               bg-white/[0.04]
                               text-white/80
                               backdrop-blur-sm
+                              text-base tracking-wide
                             "
+                            style={{ padding: "var(--skill-chip-padding)" }}
                           >
                             {skill}
                           </div>
