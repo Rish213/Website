@@ -36,10 +36,12 @@ export default function Modal({
         className="
         relative
 
-        w-[90vw]
+        w-[calc(100vw-1.5rem)]
+        sm:w-[90vw]
         max-w-[1200px]
 
-        h-[85vh]
+        h-[90dvh]
+        sm:h-[85vh]
 
         overflow-y-auto
 
@@ -65,8 +67,8 @@ export default function Modal({
           items-center
           justify-between
 
-          px-10
-          py-6
+          px-5 sm:px-10
+          py-4 sm:py-6
 
           border-b
           border-black/10
@@ -77,7 +79,7 @@ export default function Modal({
 
           <h2
             className="
-            text-3xl
+            text-xl sm:text-3xl
             font-bold
             tracking-wide
             text-black
@@ -111,7 +113,7 @@ export default function Modal({
         </div>
 
         {/* CONTENT */}
-        <div className="p-10 text-black">
+        <div className="p-5 sm:p-10 text-black">
 
           {children}
 

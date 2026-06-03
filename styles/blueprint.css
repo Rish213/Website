@@ -74,3 +74,19 @@
 
   pointer-events: none;
 }
+
+@media (max-width: 639px) {
+  .blueprint-bg::before {
+    top: 22px;
+    left: 22px;
+    right: 22px;
+    bottom: 22px;
+  }
+
+  .blueprint-bg::after {
+    top: 36px;
+    left: 36px;
+    right: 36px;
+    bottom: 36px;
+  }
+}

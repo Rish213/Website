@@ -21,6 +21,14 @@
   --skill-chip-padding: 0.45rem 0.7em;
 }
 
+@media (max-width: 639px) {
+  :root {
+    --card-inset: 1rem;
+    --contact-inset: 1rem;
+    --skill-chip-padding: 0.35rem 0.6em;
+  }
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -40,7 +48,13 @@ body {
 html {
   scroll-behavior: smooth;
   width: 100%;
-  scroll-padding-top: max(6.5rem, 13vh);
+  scroll-padding-top: max(4.25rem, 8vh);
+}
+
+@media (min-width: 640px) {
+  html {
+    scroll-padding-top: max(5.5rem, 13vh);
+  }
 }
 
 @utility blueprint-box {
@@ -50,3 +64,4 @@ html {
   background-color: rgb(255 255 255 / 0.04);
   backdrop-filter: blur(4px);
 }
+

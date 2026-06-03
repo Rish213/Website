@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Rajdhani, Share_Tech_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -18,6 +17,11 @@ export const metadata = {
   title: "Rishi Pawar | UAV Systems Engineer",
   description:
     "Portfolio of UAV systems, embedded electronics, and robotics engineering projects.",
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({

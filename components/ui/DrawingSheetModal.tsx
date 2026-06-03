@@ -62,10 +62,10 @@ export default function DrawingSheetModal({
     >
       <div
         className="
-          fixed top-[5vh] bottom-[5vh]
+          fixed top-[3vh] bottom-[3vh] sm:top-[5vh] sm:bottom-[5vh]
           left-0 right-0
           flex justify-center
-          px-6 md:px-10 xl:px-16
+          px-4 sm:px-6 md:px-10 xl:px-16
           pointer-events-none
         "
       >

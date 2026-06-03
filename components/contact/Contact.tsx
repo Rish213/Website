@@ -17,14 +17,21 @@ const linkClassName =
 
 export default function Contact({ className = "" }: ContactProps) {
   return (
-    <div className={`flex flex-col gap-6 md:gap-8 w-full max-w-[50vw] ${className}`}>
+    <div
+      className={`flex flex-col gap-6 md:gap-8 w-full max-w-full md:max-w-2xl max-sm:mx-auto max-sm:items-center max-sm:text-center ${className}`}
+    >
 
       <div className={boxClassName}>
         <div style={boxInsetStyle}>
           <p className="text-lg leading-relaxed">
             <span className={labelClassName}>Email</span>
             <span className="text-white/50">: </span>
-            <span className={valueClassName}>rp.rishipawar213@gmail.com</span>
+            <a
+              href="mailto:rp.rishipawar213@gmail.com"
+              className={`${valueClassName} break-all hover:text-white/80 transition-colors`}
+            >
+              rp.rishipawar213@gmail.com
+            </a>
           </p>
         </div>
       </div>
@@ -34,7 +41,12 @@ export default function Contact({ className = "" }: ContactProps) {
           <p className="text-lg leading-relaxed">
             <span className={labelClassName}>Phone</span>
             <span className="text-white/50">: </span>
-            <span className={valueClassName}>+91 9923283082</span>
+            <a
+              href="tel:+919923283082"
+              className={`${valueClassName} hover:text-white/80 transition-colors`}
+            >
+              +91 9923283082
+            </a>
           </p>
         </div>
       </div>
@@ -42,7 +54,7 @@ export default function Contact({ className = "" }: ContactProps) {
       <div className={boxClassName}>
         <div style={boxInsetStyle}>
           <p className={labelClassName}>Socials</p>
-          <div className="mt-2 flex flex-col gap-2">
+          <div className="mt-2 flex flex-col gap-2 max-sm:items-center">
             <a href="https://www.linkedin.com/in/rishi-pawar" className={linkClassName}>
               LinkedIn
             </a>

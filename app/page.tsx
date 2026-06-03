@@ -26,13 +26,13 @@ export default function Home() {
 
           <Container>
 
-            <div className="w-full flex flex-col gap-[10vh]">
+            <div className="w-full flex flex-col gap-[6.5vh] sm:gap-[10vh]">
 
               <Hero />
 
               <Section id="experience" title="Experience">
 
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-8 w-full">
 
                   {experiences.map((experience) => (
                     <ExperienceCard
@@ -47,7 +47,7 @@ export default function Home() {
 
               <Section id="projects" title="Projects">
 
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-8 w-full">
 
                   {projects.map((project, index) => (
                     <ProjectCard
@@ -68,11 +68,11 @@ export default function Home() {
 
                     <div key={group.category}>
 
-                      <h3 className="text-xl font-semibold mb-4 text-white/80 uppercase tracking-wider">
+                      <h3 className="text-base sm:text-xl font-semibold mb-3 sm:mb-4 text-white/80 uppercase tracking-wider max-sm:text-center">
                         {group.category}
                       </h3>
 
-                      <div className="flex flex-wrap gap-4">
+                      <div className="flex flex-wrap gap-2.5 sm:gap-4 max-sm:justify-center">
 
                         {group.skills.map((skill) => (
 
@@ -84,7 +84,7 @@ export default function Home() {
                               bg-white/[0.04]
                               text-white/80
                               backdrop-blur-sm
-                              text-base tracking-wide
+                              text-sm sm:text-base tracking-wide
                             "
                             style={{ padding: "var(--skill-chip-padding)" }}
                           >

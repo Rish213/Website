@@ -8,8 +8,9 @@ interface PageEdgeSpacerProps {
  */
 export default function PageEdgeSpacer({ edge }: PageEdgeSpacerProps) {
   const topClasses =
-    "min-h-[max(6.5rem,13vh)] sm:min-h-[max(5.5rem,13vh)]";
-  const bottomClasses = "min-h-[max(5.5rem,13vh)]";
+    "min-h-[4.25rem] sm:min-h-[max(5.5rem,13vh)]";
+  const bottomClasses =
+    "min-h-[4.25rem] sm:min-h-[max(5.5rem,13vh)]";
 
   return (
     <div

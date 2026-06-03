@@ -34,13 +34,13 @@ export default function ExperienceCard({
         "
       >
 
-        <div className="flex flex-col gap-4" style={cardInsetStyle}>
+        <div className="flex flex-col gap-4 max-sm:items-center" style={cardInsetStyle}>
 
-          <div className="flex items-start gap-8">
+          <div className="flex items-start gap-4 sm:gap-8 max-sm:flex-col max-sm:items-center max-sm:text-center">
 
             <div
               className={`
-                shrink-0 w-20 h-20
+                shrink-0 w-14 h-14 sm:w-20 sm:h-20
                 rounded-box
                 border border-white/30
                 overflow-hidden
@@ -60,9 +60,9 @@ export default function ExperienceCard({
               ) : null}
             </div>
 
-            <div className="min-w-0 pt-1">
+            <div className="min-w-0 pt-1 max-sm:pt-0">
 
-              <h3 className="text-3xl font-bold leading-tight">
+              <h3 className="text-xl sm:text-3xl font-bold leading-tight">
                 {experience.company}
               </h3>
 
@@ -78,7 +78,7 @@ export default function ExperienceCard({
             {experience.duration}
           </p>
 
-          <p className="text-white/70 leading-relaxed">
+          <p className="text-sm sm:text-base text-white/70 leading-relaxed">
             {experience.cardSummary}
           </p>
 

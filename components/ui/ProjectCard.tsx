@@ -34,11 +34,11 @@ export default function ProjectCard({
         "
       >
 
-        <div className="flex flex-col gap-5" style={cardInsetStyle}>
+        <div className="flex flex-col gap-5 max-sm:items-center max-sm:text-center" style={cardInsetStyle}>
 
           <div
             className="
-              h-[200px] w-full shrink-0
+              h-[150px] sm:h-[200px] w-full shrink-0
               rounded-box
               bg-white/10
               border border-white/10
@@ -61,11 +61,11 @@ export default function ProjectCard({
 
           <div className="flex flex-col">
 
-            <h3 className="text-3xl font-bold">
+            <h3 className="text-xl sm:text-3xl font-bold">
               {project.title}
             </h3>
 
-            <p className="mt-3 text-white/70 leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-white/70 leading-relaxed">
               {project.cardSummary ?? project.shortDescription}
             </p>
 
