@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+const RESUME_PDF = `/Resume/${encodeURIComponent("Resume- Rishi Pawar.pdf")}`;
+
 export default function Hero() {
   return (
     <section className="w-full max-sm:flex max-sm:flex-col max-sm:items-center">
@@ -20,9 +22,14 @@ export default function Hero() {
 
           <div className="flex flex-col max-sm:w-full sm:flex-row sm:flex-wrap gap-3 sm:gap-6 mt-5 sm:mt-[4vh]">
 
-            <button className="w-full sm:w-auto sm:min-w-[11rem] px-6 sm:px-12 py-3.5 sm:py-5 border border-white rounded-box text-sm sm:text-lg text-white font-semibold hover:bg-white hover:text-[#00206A] transition-all duration-300">
+            <a
+              href={RESUME_PDF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto sm:min-w-[11rem] px-6 sm:px-12 py-3.5 sm:py-5 border border-white rounded-box text-sm sm:text-lg text-white font-semibold hover:bg-white hover:text-[#00206A] transition-all duration-300 text-center"
+            >
               Resume
-            </button>
+            </a>
 
             <a
               href="#contact"
